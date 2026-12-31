@@ -14,7 +14,7 @@ import (
 )
 
 func (a *app) agentCmd(args []string) error {
-	if len(args) == 0 {
+	if len(args) < 1 {
 		return usageErrf("wyrm agent needs an action: next or approve")
 	}
 	switch args[0] {
