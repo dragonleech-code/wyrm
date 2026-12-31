@@ -35,6 +35,14 @@ _wyrm_complete() {
             fi
             return
             ;;
+        -focus)
+            if [[ "$cmd" == pick ]]; then
+                COMPREPLY=($(compgen -W "sessions windows" -- "$cur"))
+            else
+                COMPREPLY=($(compgen -W "projects sessions windows panes" -- "$cur"))
+            fi
+            return
+            ;;
         -state)
             COMPREPLY=($(compgen -W "blocked idle any" -- "$cur"))
             return
@@ -85,6 +93,7 @@ _wyrm_complete() {
             setup-tmux) COMPREPLY=($(compgen -W "-a -append -w -write -key-pick -key-tui -status" -- "$cur")) ;;
             clone) COMPREPLY=($(compgen -W "-no-start -n -yes -y" -- "$cur")) ;;
             doctor) COMPREPLY=($(compgen -W "-strict" -- "$cur")) ;;
+            pick|tui) COMPREPLY=($(compgen -W "-focus" -- "$cur")) ;;
             list) COMPREPLY=($(compgen -W "-format" -- "$cur")) ;;
             list-configs) COMPREPLY=($(compgen -W "-names" -- "$cur")) ;;
             selfupdate) COMPREPLY=($(compgen -W "-check -version" -- "$cur")) ;;

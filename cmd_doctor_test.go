@@ -293,3 +293,18 @@ func TestPlural(t *testing.T) {
 		}
 	}
 }
+
+// A tui.focus naming no panel stops both interfaces from starting.
+func TestDoctorReportsUnknownFocus(t *testing.T) {
+	doctorEnv(t)
+	writeGlobalSettings(t, "[tui]\nfocus = \"bogus\"\n")
+	chdir(t, t.TempDir())
+
+	out, code := runDoctor(t, &fakeRunner{})
+	if code != 1 {
+		t.Errorf("exit code = %d, want 1\n%s", code, out)
+	}
+	if !strings.Contains(out, `unknown panel "bogus"`) {
+		t.Errorf("want the unknown panel named, got:\n%s", out)
+	}
+}

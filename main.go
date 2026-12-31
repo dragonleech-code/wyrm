@@ -300,8 +300,8 @@ Usage:
   wyrm @workspace            start every project in a [[workspace]] and attach to the first (-d)
   wyrm restart [-config P]   stop the session and build it again (-all, -n, -d, -y)
   wyrm kill [name|@ws]       destroy the session (runs on_project_exit first; -all, -n, -y, -host H)
-  wyrm pick                  fuzzy-pick a running session and attach to it
-  wyrm tui                   full-screen session manager (browse, preview, manage)
+  wyrm pick                  fuzzy-pick a running session and attach to it (-focus PANEL)
+  wyrm tui                   full-screen session manager (browse, preview, manage; -focus PANEL)
   wyrm save [-config PATH]   save the running session's layout as this folder's config (-stdout, -n)
   wyrm edit [-config PATH]   open the resolved config in $EDITOR, creating one if needed
   wyrm validate [-config P]  check the effective config parses and validates (-strict, -explain)

@@ -247,7 +247,10 @@ type TUI struct {
 	// would rather keep their terminal's own click-drag text selection can set
 	// it to false here, or toggle it for one run with "m".
 	Mouse *bool `toml:"mouse"`
-	Agent Agent `toml:"agent"`
+	// Focus names the panel that has focus at startup. Empty means Sessions.
+	// The TUI owns the panel names, so it validates this — see tui.CheckFocus.
+	Focus string `toml:"focus"`
+	Agent Agent  `toml:"agent"`
 }
 
 // Agent configures the "this pane is waiting for you" markers and notifications.
@@ -316,6 +319,14 @@ func (s *Settings) MouseEnabled() bool {
 		return true
 	}
 	return *s.TUI.Mouse
+}
+
+// TUIFocus returns the configured startup panel, or "" for the default. Nil-safe.
+func (s *Settings) TUIFocus() string {
+	if s == nil {
+		return ""
+	}
+	return s.TUI.Focus
 }
 
 // AgentEnabled reports whether the TUI should look for waiting agent panes.

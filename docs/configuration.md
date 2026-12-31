@@ -146,6 +146,7 @@ optional; the defaults below apply when the file (or a key) is absent.
 | Key | Type | Default | Description |
 |---|---|---|---|
 | `tui.mouse` | bool | `true` | Capture the mouse. `false` leaves your terminal's own click-drag text selection alone; `m` toggles it for one run |
+| `tui.focus` | string | `"sessions"` | Panel focused at startup: `projects`, `sessions`, `windows`, or `panes`. Applies to `wyrm pick` too, which ignores the two panels it doesn't show. `-focus` overrides it for one run |
 | `tui.agent.enabled` | bool | `true` | Mark sessions, windows, and panes whose AI agent is waiting on you |
 | `tui.agent.commands` | array | `["claude"]` | The `#{pane_current_command}` values the **built-in** detector inspects |
 | `tui.agent.profiles` | array | — | Full descriptions of other agents (below) |
@@ -153,6 +154,7 @@ optional; the defaults below apply when the file (or a key) is absent.
 ```toml
 [tui]
 mouse = true
+focus = "windows"
 
 [tui.agent]
 enabled  = true

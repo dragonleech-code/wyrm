@@ -169,6 +169,12 @@ _wyrm() {
                         '-w[continuously stream status output]' \
                         '-interval[polling interval in watch mode]:interval:'
                     ;;
+                pick)
+                    _arguments '-focus[panel to start on]:panel:(sessions windows)'
+                    ;;
+                tui)
+                    _arguments '-focus[panel to start on]:panel:(projects sessions windows panes)'
+                    ;;
                 list)
                     _arguments '-format[output format]:format:(table json toml names)'
                     ;;

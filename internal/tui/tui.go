@@ -271,7 +271,8 @@ type Model struct {
 // index 0.
 // Focus starts on Sessions rather than the first panel: the common reason to
 // open the TUI is to reach a running session, and it makes the initial preview
-// a live pane capture instead of a config file.
+// a live pane capture instead of a config file. Run and RunPicker override it
+// from the user's preference — see withStartFocus.
 // settings may be nil (the Projects panel then lists only local configs).
 func New(runner tmux.Runner, settings *config.Settings) Model {
 	// A broken profile is reported by Run before the alt screen opens; New
@@ -1886,8 +1887,14 @@ func (m *Model) reloadPreview() tea.Cmd {
 // tmux session ID to attach to (empty if the user quit without choosing). An
 // error the model was still holding when the user quit is reported on stderr —
 // the alt screen is gone by then, so the footer that would have shown it is too.
-func Run(runner tmux.Runner, settings *config.Settings, stderr io.Writer) (pendingAttach string, err error) {
-	return runProgram(New(runner, settings), settings, stderr)
+//
+// focus names the panel to start on; empty defers to the settings.
+func Run(runner tmux.Runner, settings *config.Settings, focus string, stderr io.Writer) (pendingAttach string, err error) {
+	m, err := New(runner, settings).withStartFocus(focus)
+	if err != nil {
+		return "", err
+	}
+	return runProgram(m, settings, stderr)
 }
 
 // RunPicker drives the compact, fzf-style chooser behind `wyrm pick`: the same
@@ -1896,10 +1903,13 @@ func Run(runner tmux.Runner, settings *config.Settings, stderr io.Writer) (pendi
 //
 // It is the same program as Run on purpose: one key map, and every feature
 // built once for both.
-func RunPicker(runner tmux.Runner, settings *config.Settings, stderr io.Writer) (pendingAttach string, err error) {
+func RunPicker(runner tmux.Runner, settings *config.Settings, focus string, stderr io.Writer) (pendingAttach string, err error) {
 	m := New(runner, settings)
 	m.compact = true
-	m.focus = panelSessions
+	m, err = m.withStartFocus(focus)
+	if err != nil {
+		return "", err
+	}
 	// Straight into filter mode: `pick` exists to be typed at. The full TUI
 	// starts in normal mode because it is a browser first and a finder second.
 	m.mode, m.filtering = modeFilter, true

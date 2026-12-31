@@ -6,6 +6,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- **Choose the panel the session manager starts on.** `wyrm tui` and
+  `wyrm pick` accept `-focus PANEL`, and `focus` under `[tui]` in the global
+  settings sets the default, e.g. `focus = "windows"`. Without either, both
+  still start on Sessions.
+
 ## [1.5.0] - 2026-11-25
 
 ### Security

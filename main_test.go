@@ -223,11 +223,11 @@ func TestSubcommandHelpShowsSynopsisAndFlags(t *testing.T) {
 
 func TestSubcommandHelpOmitsFlagsSectionWhenNone(t *testing.T) {
 	var stdout, stderr bytes.Buffer
-	code := run([]string{"pick", "-h"}, &stdout, &stderr, &fakeRunner{}, func() bool { return false }, nil)
+	code := run([]string{"deny", "-h"}, &stdout, &stderr, &fakeRunner{}, func() bool { return false }, nil)
 	if code != 0 {
 		t.Fatalf("exit code = %d, want 0", code)
 	}
-	if !strings.Contains(stderr.String(), "wyrm pick") {
+	if !strings.Contains(stderr.String(), "wyrm deny") {
 		t.Errorf("stderr = %q, want the subcommand's usage-line synopsis", stderr.String())
 	}
 	if strings.Contains(stderr.String(), "Flags:") {
@@ -1364,6 +1364,19 @@ func TestRunPickRejectsExtraArg(t *testing.T) {
 	code := run([]string{"pick", "-bogus"}, &stdout, &stderr, &fakeRunner{}, func() bool { return false }, nil)
 	if code != 2 {
 		t.Errorf("exit code = %d, want 2", code)
+	}
+}
+
+func TestRunRejectsUnknownFocus(t *testing.T) {
+	for _, args := range [][]string{{"tui", "-focus", "bogus"}, {"pick", "-focus", "panes"}} {
+		var stdout, stderr bytes.Buffer
+		code := run(args, &stdout, &stderr, &fakeRunner{}, func() bool { return false }, nil)
+		if code != 2 {
+			t.Errorf("%v: exit code = %d, want 2", args, code)
+		}
+		if !strings.Contains(stderr.String(), "unknown panel") {
+			t.Errorf("%v: stderr = %q, want the unknown panel named", args, stderr.String())
+		}
 	}
 }
 
