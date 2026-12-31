@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-31
+
 ### Security
 
 - Releases build with Go 1.26.12, which fixes GO-2026-7049, GO-2026-7051 and
@@ -17,6 +19,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   `wyrm pick` accept `-focus PANEL`, and `focus` under `[tui]` in the global
   settings sets the default, e.g. `focus = "windows"`. Without either, both
   still start on Sessions.
+
+### Upgrading
+
+- Nothing is required. `tui.focus` applies to `wyrm pick` as well as `wyrm tui`:
+  with `focus = "windows"`, typing in the picker filters windows rather than
+  sessions. Pass `-focus sessions` to override it for one run.
 
 ## [1.5.0] - 2026-11-25
 
@@ -1004,7 +1012,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - `wyrm -kill` no longer runs `on_project_exit` when the session isn't
   running.
 
-[Unreleased]: https://github.com/jskoll/wyrm/compare/v1.5.0...HEAD
+[Unreleased]: https://github.com/jskoll/wyrm/compare/v1.6.0...HEAD
+[1.6.0]: https://github.com/jskoll/wyrm/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/jskoll/wyrm/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/jskoll/wyrm/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/jskoll/wyrm/compare/v1.2.2...v1.3.0
