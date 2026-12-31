@@ -6,6 +6,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Security
+
+- Releases build with Go 1.26.12, which fixes GO-2026-7049, GO-2026-7051 and
+  GO-2026-7052 in `net/http`.
+
 ### Added
 
 - **Choose the panel the session manager starts on.** `wyrm tui` and
