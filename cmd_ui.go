@@ -86,11 +86,15 @@ func formatSessionRow(s sessions.Session) string {
 // action.
 func (a *app) pick(args []string) error {
 	fs := a.newFlagSet("pick")
+	focus := fs.String("focus", "", "panel to start on: sessions or windows (default: tui.focus, or sessions)")
 	if err := parseFlags(fs, args); err != nil {
 		return err
 	}
 	if err := requireNoArgs(fs); err != nil {
 		return err
+	}
+	if err := tui.CheckPickerFocus(*focus); err != nil {
+		return usageErrf("-focus: %v", err)
 	}
 	settings, err := config.LoadSettings()
 	if err != nil {
@@ -109,7 +113,7 @@ func (a *app) pick(args []string) error {
 		return nil
 	}
 
-	sessionID, err := tui.RunPicker(a.runner, settings, a.stderr)
+	sessionID, err := tui.RunPicker(a.runner, settings, *focus, a.stderr)
 	if err != nil {
 		return err
 	}
@@ -125,17 +129,21 @@ func (a *app) pick(args []string) error {
 // program can't attach in place.
 func (a *app) tui(args []string) error {
 	fs := a.newFlagSet("tui")
+	focus := fs.String("focus", "", "panel to start on: projects, sessions, windows, or panes (default: tui.focus, or sessions)")
 	if err := parseFlags(fs, args); err != nil {
 		return err
 	}
 	if err := requireNoArgs(fs); err != nil {
 		return err
 	}
+	if err := tui.CheckFocus(*focus); err != nil {
+		return usageErrf("-focus: %v", err)
+	}
 	settings, err := config.LoadSettings()
 	if err != nil {
 		return err
 	}
-	sessionID, err := tui.Run(a.runner, settings, a.stderr)
+	sessionID, err := tui.Run(a.runner, settings, *focus, a.stderr)
 	if err != nil {
 		return err
 	}

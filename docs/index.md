@@ -247,6 +247,11 @@ It is `wyrm tui` in a compact two-panel form — Sessions over Windows, with the
 filter already open so typing narrows the list immediately. Same program, same
 keys: anything you learn in one works in the other.
 
+`wyrm pick -focus windows` starts on the Windows panel instead, so typing filters
+the windows of the most recently active session. The
+[`tui.focus`](configuration.md#tui-session-manager-preferences) setting makes
+that the default for both interfaces.
+
 | Key | Action |
 |---|---|
 | type | fuzzy-filter the focused panel |
@@ -319,7 +324,17 @@ Windows track the selected session and panes track the selected window. The main
 panel previews the selection: the live pane contents (via `capture-pane`) for the
 session panels, or the config file's contents on the Projects panel. Focus starts
 on **Sessions** — the usual reason to open the TUI is to get back to something
-already running.
+already running. To start elsewhere, pass `-focus` with `projects`, `sessions`,
+`windows` or `panes`, or make it permanent:
+
+```toml
+# ~/.config/wyrm/config.toml
+[tui]
+focus = "windows"
+```
+
+`wyrm tui -focus windows` starts on the windows of the selected session, which is
+the most recently active one.
 
 By default the **Sessions** panel lists what tmux is running. Pressing `a`
 widens it to every session you could be in: the running ones first, then each

@@ -76,12 +76,12 @@ destroys all active tmux sessions.
 .B \-config
 and a session name are mutually exclusive.
 .TP
-.B wyrm pick
+.BI "wyrm pick [\-focus " PANEL ]
 Fuzzy-pick a running session and attach to it.
 Ctrl-F opens native fuzzy search in the focused panel; Ctrl-Z searches
 Sessions and Windows across the tmux server.
 .TP
-.B wyrm tui
+.BI "wyrm tui [\-focus " PANEL ]
 Open the full-screen session manager: browse, preview, kill, rename, and
 start sessions.
 Ctrl-F opens native fuzzy search in the focused Projects, Sessions, Windows,
@@ -327,6 +327,20 @@ With
 .BR list ,
 select the output format:
 .BR table ", " json ", " toml ", or " names .
+.TP
+.BI \-focus " PANEL"
+With
+.BR tui ,
+start on
+.BR projects ", " sessions ", " windows ", or " panes ;
+with
+.BR pick ,
+on
+.BR sessions " or " windows .
+Defaults to
+.B tui.focus
+in the global settings, or
+.BR sessions .
 .SH FILES
 .TP
 .B .wyrm.toml

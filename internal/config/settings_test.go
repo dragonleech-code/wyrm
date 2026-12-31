@@ -605,7 +605,7 @@ func TestLoadSettingsParsesTUISection(t *testing.T) {
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		t.Fatal(err)
 	}
-	body := "storage = \"local\"\n\n[tui]\nmouse = false\n\n[tui.agent]\nenabled = false\ncommands = [\"claude\", \"aider\"]\n"
+	body := "storage = \"local\"\n\n[tui]\nmouse = false\nfocus = \"windows\"\n\n[tui.agent]\nenabled = false\ncommands = [\"claude\", \"aider\"]\n"
 	if err := os.WriteFile(filepath.Join(dir, SettingsFileName), []byte(body), 0o644); err != nil {
 		t.Fatal(err)
 	}
@@ -616,6 +616,9 @@ func TestLoadSettingsParsesTUISection(t *testing.T) {
 	}
 	if s.MouseEnabled() {
 		t.Error("mouse = false in the file should disable the mouse")
+	}
+	if got := s.TUIFocus(); got != "windows" {
+		t.Errorf("TUIFocus() = %q, want windows", got)
 	}
 	if s.AgentEnabled() {
 		t.Error("enabled = false in the file should disable agent detection")

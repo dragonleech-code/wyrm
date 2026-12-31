@@ -11,6 +11,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Releases build with Go 1.26.12, which fixes GO-2026-7049, GO-2026-7051 and
   GO-2026-7052 in `net/http`.
 
+### Added
+
+- **Choose the panel the session manager starts on.** `wyrm tui` and
+  `wyrm pick` accept `-focus PANEL`, and `focus` under `[tui]` in the global
+  settings sets the default, e.g. `focus = "windows"`. Without either, both
+  still start on Sessions.
+
 ## [1.5.0] - 2026-11-25
 
 ### Security

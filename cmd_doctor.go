@@ -513,6 +513,9 @@ func (a *app) checkTUI(d *doctorReport, settings *config.Settings) {
 	} else {
 		d.note("tui mouse", "disabled (tui.mouse = false)")
 	}
+	if err := tui.CheckFocus(settings.TUIFocus()); err != nil {
+		d.error("tui focus", err.Error(), "fix tui.focus; `wyrm tui` and `wyrm pick` will not start until it names a panel")
+	}
 }
 
 // checkExternalTools reports the optional binaries wyrm can use: the editor
